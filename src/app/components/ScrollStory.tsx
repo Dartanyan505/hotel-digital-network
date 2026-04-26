@@ -177,10 +177,7 @@ export function ScrollStory() {
             transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col sm:flex-row items-center gap-3 mb-14"
           >
-            <button
-              className="px-7 py-3.5 bg-zinc-950 text-white rounded-lg font-semibold flex items-center gap-2 transition-all duration-500 shadow-xl shadow-zinc-900/20 hover:bg-zinc-800 hover:shadow-zinc-900/40 hover:shadow-2xl cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-blue-400" />
+            <button className="px-8 py-3.5 bg-zinc-900 text-white rounded-xl font-medium text-[15px] transition-all duration-300 hover:bg-zinc-800 hover:shadow-[0_8px_20px_rgba(0,0,0,0.08)] active:scale-[0.98] cursor-pointer">
               Demo Talep Et
             </button>
           </motion.div>
@@ -269,18 +266,18 @@ export function ScrollStory() {
             </div>
 
             <div className="space-y-4">
-              <div className="p-5 bg-white/80 backdrop-blur border border-zinc-200 rounded-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4">
-                <CreditCard className="w-6 h-6 text-red-500 shrink-0" />
+              <div className="p-6 bg-white border border-zinc-200/80 rounded-2xl flex items-start gap-4 shadow-sm hover:shadow-md transition-shadow">
+                <CreditCard className="w-6 h-6 text-red-500 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="font-bold text-zinc-900">Yüksek Komisyon Oranları</h5>
-                  <p className="text-sm text-zinc-600">%15-25 arası kesintilerle azalan karlar.</p>
+                  <h5 className="font-bold text-zinc-900 text-[15px] mb-1">Yüksek Komisyon Oranları</h5>
+                  <p className="text-[14px] text-zinc-500 leading-snug">%15-25 arası kesintilerle azalan karlar.</p>
                 </div>
               </div>
-              <div className="p-5 bg-white/80 backdrop-blur border border-zinc-200 rounded-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4">
-                <Lock className="w-6 h-6 text-zinc-500 shrink-0" />
+              <div className="p-6 bg-white border border-zinc-200/80 rounded-2xl flex items-start gap-4 shadow-sm hover:shadow-md transition-shadow">
+                <Lock className="w-6 h-6 text-zinc-500 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="font-bold text-zinc-900">Müşteri Verisi Kaybı</h5>
-                  <p className="text-sm text-zinc-600">Yeniden pazarlama için veri yoksunluğu.</p>
+                  <h5 className="font-bold text-zinc-900 text-[15px] mb-1">Müşteri Verisi Kaybı</h5>
+                  <p className="text-[14px] text-zinc-500 leading-snug">Yeniden pazarlama için veri yoksunluğu.</p>
                 </div>
               </div>
             </div>
@@ -296,18 +293,18 @@ export function ScrollStory() {
             </div>
 
             <div className="space-y-4">
-              <div className="p-5 bg-zinc-950 rounded-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 shadow-xl">
-                <TrendingUp className="w-6 h-6 text-blue-400 shrink-0" />
+              <div className="p-6 bg-white border border-blue-100 rounded-2xl flex items-start gap-4 shadow-[0_8px_30px_rgb(59,130,246,0.06)] hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] transition-shadow">
+                <TrendingUp className="w-6 h-6 text-blue-600 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="font-bold text-white">Maksimum Kar Marjı</h5>
-                  <p className="text-sm text-zinc-400">%0 OTA komisyonu. Gelirin tamamı size kalır.</p>
+                  <h5 className="font-bold text-zinc-900 text-[15px] mb-1">Maksimum Kar Marjı</h5>
+                  <p className="text-[14px] text-zinc-500 leading-snug">%0 OTA komisyonu. Gelirin tamamı size kalır.</p>
                 </div>
               </div>
-              <div className="p-5 bg-white border-2 border-blue-500 rounded-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 shadow-lg shadow-blue-500/10">
-                <Users className="w-6 h-6 text-blue-600 shrink-0" />
+              <div className="p-6 bg-white border border-blue-100 rounded-2xl flex items-start gap-4 shadow-[0_8px_30px_rgb(59,130,246,0.06)] hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] transition-shadow">
+                <Users className="w-6 h-6 text-blue-600 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="font-bold text-zinc-900">Tam Veri Sahipliği</h5>
-                  <p className="text-sm text-zinc-600">Sadakat programları ve remarketing imkanı.</p>
+                  <h5 className="font-bold text-zinc-900 text-[15px] mb-1">Tam Veri Sahipliği</h5>
+                  <p className="text-[14px] text-zinc-500 leading-snug">Sadakat programları ve remarketing imkanı.</p>
                 </div>
               </div>
             </div>

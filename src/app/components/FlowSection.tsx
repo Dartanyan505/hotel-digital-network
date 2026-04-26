@@ -172,12 +172,15 @@ export function FlowSection() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="w-full md:w-5/12 pr-12 text-right"
               >
-                 <div className="bg-zinc-950 rounded-xl p-6 shadow-xl text-left transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl">
-                  <div className="flex items-center gap-3 mb-3">
-                    <UserCheck className="w-6 h-6 text-blue-400" />
-                    <div className="text-white font-bold">Size Ait Misafir</div>
+                 <div className="group relative bg-white rounded-2xl p-6 text-left border border-blue-100/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(59,130,246,0.12)] transition-all duration-300 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="relative flex items-center gap-4 mb-4">
+                    <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center border border-blue-100/50 group-hover:scale-110 transition-transform duration-300">
+                      <UserCheck className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div className="text-zinc-900 font-bold text-lg">Size Ait Misafir</div>
                   </div>
-                  <div className="text-sm text-zinc-400 leading-relaxed">
+                  <div className="relative text-sm text-zinc-500 leading-relaxed">
                     Rezervasyon doğrudan sisteminize düşer. Komisyon yok, veriler tamamen sizin kontrolünüzde.
                   </div>
                 </div>
