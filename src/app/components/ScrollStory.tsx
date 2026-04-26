@@ -25,9 +25,7 @@ export function ScrollStory() {
   const heroScale = useTransform(smoothProgress, [0, 0.15], [1, 0.95]);
   const heroY = useTransform(smoothProgress, [0, 0.15], [0, -100]);
   const heroTitleY = useTransform(smoothProgress, [0, 0.12], [0, -36]);
-  const heroTitleBlur = useTransform(smoothProgress, [0, 0.12], ["blur(0px)", "blur(4px)"]);
   const heroBodyY = useTransform(smoothProgress, [0, 0.12], [0, -18]);
-  const heroBodyBlur = useTransform(smoothProgress, [0, 0.12], ["blur(0px)", "blur(3px)"]);
   const heroPointerEvents = useTransform(smoothProgress, (v) => v > 0.05 ? "none" : "auto") as any;
 
   // Clean Background Overlay (fades out very smoothly between 0.05 and 0.20, revealing the split)
@@ -41,8 +39,6 @@ export function ScrollStory() {
   const splitContentY = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [80, 0, 0, -80]);
   const splitLeftX = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [-72, 0, 0, -28]);
   const splitRightX = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [72, 0, 0, 28]);
-  const splitLeftBlur = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], ["blur(5px)", "blur(0px)", "blur(0px)", "blur(4px)"]);
-  const splitRightBlur = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], ["blur(5px)", "blur(0px)", "blur(0px)", "blur(4px)"]);
   const splitPointerEvents = useTransform(smoothProgress, (v) => (v > 0.15 && v < 0.5) ? "auto" : "none") as any;
 
   // Stage 3: Merge Transition (0.5 - 0.65)
@@ -56,9 +52,7 @@ export function ScrollStory() {
   const mergeContentScale = useTransform(smoothProgress, [0.55, 0.7], [0.95, 1]);
   const mergeContentY = useTransform(smoothProgress, [0.55, 0.7], [60, 0]);
   const mergeHeadingY = useTransform(smoothProgress, [0.55, 0.7], [72, 0]);
-  const mergeHeadingBlur = useTransform(smoothProgress, [0.55, 0.7], ["blur(6px)", "blur(0px)"]);
   const mergeBodyY = useTransform(smoothProgress, [0.58, 0.72], [34, 0]);
-  const mergeBodyBlur = useTransform(smoothProgress, [0.58, 0.72], ["blur(4px)", "blur(0px)"]);
   const mergePointerEvents = useTransform(smoothProgress, (v) => (v > 0.6) ? "auto" : "none") as any;
 
   // Floating Elements (Staggered popups in the fully blue area: 0.65 - 0.85)
@@ -103,7 +97,7 @@ export function ScrollStory() {
             
             {/* Expanding radial glow behind the merge stage */}
             <motion.div 
-              className="absolute w-[800px] h-[800px] bg-blue-400/10 rounded-full blur-[100px]"
+              className="absolute w-[800px] h-[800px] bg-blue-400/5 rounded-full"
               style={{ opacity: mergeContentOpacity }}
             />
           </motion.div>
@@ -135,10 +129,9 @@ export function ScrollStory() {
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-[size:5rem_5rem] opacity-[0.5]" />
           {/* Radial fade so grid feathers off edges */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,white_75%)]" />
-          {/* Soft blue accent glow bottom-right hinting at the blue journey */}
-          <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-blue-300/20 rounded-full blur-[120px]" />
-          {/* Soft red hint top-left (the OTA pain) */}
-          <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-red-300/10 rounded-full blur-[120px]" />
+          {/* Minimal accent hints */}
+          <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-blue-300/10 rounded-full" />
+          <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-red-300/5 rounded-full" />
         </motion.div>
 
         {/* Stage 1: Hero Overlay */}
@@ -147,8 +140,8 @@ export function ScrollStory() {
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY, pointerEvents: heroPointerEvents }}
         >
           <motion.div
-            className="mb-7 max-w-5xl"
-            style={{ y: heroTitleY, filter: heroTitleBlur }}
+            className="mb-10 max-w-5xl"
+            style={{ y: heroTitleY }}
           >
             <motion.div
               initial={{ clipPath: 'inset(0 100% 0 0)' }}
@@ -161,20 +154,41 @@ export function ScrollStory() {
               </h1>
             </motion.div>
             <motion.div
-              initial={{ clipPath: 'inset(0 100% 0 0)' }}
-              animate={{ clipPath: 'inset(0 0% 0 0)' }}
+              initial={{ clipPath: 'inset(-10% 100% -20% 0%)' }}
+              animate={{ clipPath: 'inset(-10% 0% -20% 0%)' }}
               transition={{ duration: 1, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="relative mx-auto whitespace-nowrap"
             >
               <span className="relative inline-block text-[2.75rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.02] font-bold tracking-[-0.035em] text-zinc-400">
                 Daha az komisyon.
+
+                <svg
+                  className="absolute left-0 -bottom-4 w-full h-8 overflow-visible"
+                  viewBox="0 0 100 20"
+                  preserveAspectRatio="none"
+                >
+                  <motion.path
+                    d="M 2 10 Q 50 4, 98 10"
+                    fill="none"
+                    stroke="#3b82f6"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{
+                      duration: 0.9,
+                      delay: 0.95,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  />
+                </svg>
               </span>
             </motion.div>
           </motion.div>
 
           <motion.div
             className="text-base md:text-xl text-zinc-600 leading-relaxed max-w-2xl mb-10 font-medium flex flex-wrap gap-x-[0.3em] gap-y-1"
-            style={{ y: heroBodyY, filter: heroBodyBlur }}
+            style={{ y: heroBodyY }}
             initial="hidden"
             animate="visible"
             variants={{
@@ -239,9 +253,9 @@ export function ScrollStory() {
           style={{ opacity: diagramOpacity, y: diagramY }}
         >
           {/* Subtle glow behind the search bar */}
-          <div className="absolute inset-0 bg-blue-400/10 blur-2xl rounded-full scale-150" />
+          <div className="absolute inset-0 bg-blue-400/5 rounded-full scale-150" />
           
-          <div className="relative bg-white/80 backdrop-blur-xl px-6 py-4 rounded-full border border-zinc-200/50 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex items-center gap-4 w-[360px] group hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:border-blue-200/50 transition-all duration-500">
+          <div className="relative bg-white px-6 py-4 rounded-full border border-zinc-200 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex items-center gap-4 w-[360px] group hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:border-blue-200 transition-all duration-500">
             <Search className="w-5 h-5 text-zinc-400 group-hover:text-blue-500 transition-colors" />
             <div className="flex-1">
               <div className="text-[15px] font-medium text-zinc-500">Antalya otelleri...</div>
@@ -277,7 +291,7 @@ export function ScrollStory() {
             <motion.path 
               d="M 400 0 V 40 Q 400 60 380 60 H 220 Q 200 60 200 80 V 200" 
               stroke="#ef4444" strokeWidth="3" fill="none" strokeLinecap="round"
-              style={{ filter: 'drop-shadow(0 0 6px rgba(239,68,68,0.6))' }}
+              style={{ }}
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: [0, 1, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeOut", repeatDelay: 0.5 }}
@@ -288,7 +302,7 @@ export function ScrollStory() {
             <motion.path 
               d="M 400 0 V 40 Q 400 60 420 60 H 580 Q 600 60 600 80 V 200" 
               stroke="#3b82f6" strokeWidth="3" fill="none" strokeLinecap="round"
-              style={{ filter: 'drop-shadow(0 0 8px rgba(59,130,246,0.8))' }}
+              style={{ }}
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: [0, 1, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeOut", repeatDelay: 0.5 }}
@@ -304,7 +318,7 @@ export function ScrollStory() {
           {/* Left Side: OTA */}
           <motion.div
             className="w-full md:w-1/2 md:pr-12 pt-8 md:pt-32 flex flex-col"
-            style={{ x: splitLeftX, filter: splitLeftBlur }}
+            style={{ x: splitLeftX }}
           >
             <div className="mb-6 md:mb-10 text-center md:text-left">
               <div className="mb-4 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-600">
@@ -315,7 +329,7 @@ export function ScrollStory() {
             </div>
 
             <div className="space-y-4">
-              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-zinc-200/50 hover:bg-white hover:border-red-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(239,68,68,0.1)] hover:-translate-y-1">
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white border border-zinc-200 hover:border-red-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(239,68,68,0.1)] hover:-translate-y-1">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center shrink-0 border border-red-100/50 group-hover:scale-110 transition-transform duration-500">
                   <CreditCard className="w-5 h-5 text-red-600" />
                 </div>
@@ -324,7 +338,7 @@ export function ScrollStory() {
                   <p className="text-[14px] text-zinc-500 leading-relaxed">%15-25 arası kesintilerle azalan karlar.</p>
                 </div>
               </div>
-              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-zinc-200/50 hover:bg-white hover:border-zinc-300 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1">
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white border border-zinc-200 hover:border-zinc-300 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center shrink-0 border border-red-100/50 group-hover:scale-110 transition-transform duration-500">
                   <Lock className="w-5 h-5 text-red-600" />
                 </div>
@@ -333,7 +347,7 @@ export function ScrollStory() {
                   <p className="text-[14px] text-zinc-500 leading-relaxed">Yeniden pazarlama için veri yoksunluğu.</p>
                 </div>
               </div>
-              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-zinc-200/50 hover:bg-white hover:border-red-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(239,68,68,0.1)] hover:-translate-y-1">
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white border border-zinc-200 hover:border-red-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(239,68,68,0.1)] hover:-translate-y-1">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center shrink-0 border border-red-100/50 group-hover:scale-110 transition-transform duration-500">
                   <ShieldCheck className="w-5 h-5 text-red-600" />
                 </div>
@@ -348,7 +362,7 @@ export function ScrollStory() {
           {/* Right Side: Direct */}
           <motion.div
             className="w-full md:w-1/2 md:pl-12 pt-12 md:pt-32 flex flex-col mt-auto md:mt-0"
-            style={{ x: splitRightX, filter: splitRightBlur }}
+            style={{ x: splitRightX }}
           >
             <div className="mb-6 md:mb-10 text-center md:text-right">
               <div className="mb-4 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
@@ -359,7 +373,7 @@ export function ScrollStory() {
             </div>
 
             <div className="space-y-4">
-              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white border border-blue-100 hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0 border border-blue-200/50 group-hover:scale-110 transition-transform duration-500">
                   <TrendingUp className="w-5 h-5 text-blue-600" />
                 </div>
@@ -368,7 +382,7 @@ export function ScrollStory() {
                   <p className="text-[14px] text-zinc-500 leading-relaxed">%0 OTA komisyonu. Gelirin tamamı size kalır.</p>
                 </div>
               </div>
-              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white border border-blue-100 hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0 border border-blue-200/50 group-hover:scale-110 transition-transform duration-500">
                   <Users className="w-5 h-5 text-blue-600" />
                 </div>
@@ -377,7 +391,7 @@ export function ScrollStory() {
                   <p className="text-[14px] text-zinc-500 leading-relaxed">Sadakat programları ve remarketing imkanı.</p>
                 </div>
               </div>
-              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white border border-blue-100 hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0 border border-blue-200/50 group-hover:scale-110 transition-transform duration-500">
                   <Sparkles className="w-5 h-5 text-blue-600" />
                 </div>
@@ -402,13 +416,13 @@ export function ScrollStory() {
             </div>
             <motion.h2
               className="text-5xl md:text-7xl font-bold text-blue-950 tracking-tight mb-6 leading-tight"
-              style={{ y: mergeHeadingY, filter: mergeHeadingBlur }}
+              style={{ y: mergeHeadingY }}
             >
               Kontrol Artık <br/> Sizde.
             </motion.h2>
             <motion.p
               className="text-xl text-blue-800/80 max-w-xl mx-auto"
-              style={{ y: mergeBodyY, filter: mergeBodyBlur }}
+              style={{ y: mergeBodyY }}
             >
               Kendi markanız, kendi misafirleriniz, kendi kurallarınız. %100 doğrudan gelir ve misafir sadakati.
             </motion.p>
@@ -418,7 +432,7 @@ export function ScrollStory() {
           <div className="absolute inset-0 max-w-[1200px] mx-auto pointer-events-none">
             {/* Stat 1: Top Left */}
             <motion.div 
-              className="absolute top-[25%] left-[5%] md:left-[10%] bg-white p-4 rounded-2xl shadow-xl shadow-blue-900/5 border border-blue-100 flex items-center gap-4 bg-white/90 backdrop-blur"
+              className="absolute top-[25%] left-[5%] md:left-[10%] bg-white p-4 rounded-2xl shadow-xl shadow-blue-900/5 border border-blue-100 flex items-center gap-4 bg-white"
               style={{ opacity: stat1Op, y: stat1Y }}
             >
               <div className="p-3 bg-blue-500 rounded-xl text-white shadow-inner">
