@@ -168,57 +168,45 @@ export function ScrollStory() {
             >
               <span className="relative inline-block text-[2.75rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.02] font-bold tracking-[-0.035em] text-zinc-400">
                 Daha az komisyon.
-                <svg
-                  className="absolute left-0 -bottom-2 w-full"
-                  height="10"
-                  viewBox="0 0 400 10"
-                  fill="none"
-                  preserveAspectRatio="none"
-                >
-                  <motion.path
-                    d="M2 7 C 100 2, 300 2, 398 6"
-                    stroke="#3b82f6"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: [0, 0, 1, 1] }}
-                  transition={{
-                    duration: 2.4,
-                    delay: 1.0,
-                    ease: [0.22, 1, 0.36, 1],
-                    times: [0, 0.02, 0.03, 1],
-                  }}
-                />
-                </svg>
               </span>
             </motion.div>
           </motion.div>
 
           <motion.div
-            className="text-base md:text-xl text-zinc-600 leading-relaxed max-w-2xl mb-10 font-medium"
+            className="text-base md:text-xl text-zinc-600 leading-relaxed max-w-2xl mb-10 font-medium flex flex-wrap gap-x-[0.3em] gap-y-1"
             style={{ y: heroBodyY, filter: heroBodyBlur }}
+            initial="hidden"
+            animate="visible"
+            variants={{
+              visible: {
+                transition: {
+                  staggerChildren: 0.03,
+                  delayChildren: 0.8
+                }
+              }
+            }}
           >
-            <motion.div
-              initial={{ clipPath: 'inset(0 100% 0 0)', y: 16 }}
-              animate={{ clipPath: 'inset(0 0% 0 0)', y: 0 }}
-              transition={{ duration: 0.85, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
-            >
-              Oteller için tasarlanmış entegre dijital pazarlama ağı. OTA bağımlılığını
-            </motion.div>
-            <motion.div
-              initial={{ clipPath: 'inset(0 100% 0 0)', y: 16 }}
-              animate={{ clipPath: 'inset(0 0% 0 0)', y: 0 }}
-              transition={{ duration: 0.85, delay: 1.82, ease: [0.22, 1, 0.36, 1] }}
-            >
-              azaltın, doğrudan rezervasyonları büyütün, misafir verisinin sahipliğini geri alın.
-            </motion.div>
+            {"Oteller için tasarlanmış entegre dijital pazarlama ağı. OTA bağımlılığını azaltın, doğrudan rezervasyonları büyütün, misafir verisinin sahipliğini geri alın."
+              .split(" ")
+              .map((word, i) => (
+                <motion.span
+                  key={i}
+                  variants={{
+                    hidden: { opacity: 0, y: 5 },
+                    visible: { opacity: 1, y: 0 }
+                  }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block"
+                >
+                  {word}
+                </motion.span>
+              ))}
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ clipPath: 'inset(0 100% 0 0)' }}
+            animate={{ clipPath: 'inset(0 0% 0 0)' }}
+            transition={{ duration: 1, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col sm:flex-row items-center gap-3 mb-14"
           >
             <button className="px-8 py-3.5 bg-zinc-900 text-white rounded-xl font-medium text-[15px] transition-all duration-300 hover:bg-zinc-800 hover:shadow-[0_8px_20px_rgba(0,0,0,0.08)] active:scale-[0.98] cursor-pointer">
