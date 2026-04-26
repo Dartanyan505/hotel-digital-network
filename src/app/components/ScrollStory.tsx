@@ -201,54 +201,67 @@ export function ScrollStory() {
           </motion.button>
         </motion.div>
 
-        {/* Stage 2 & 3: Flow Diagram Overlay (Center) - Fades out entirely for Merge */}
+        {/* Stage 2 & 3: Central Anchor / Search Bar */}
         <motion.div 
-          className="hidden md:flex absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-32 z-40 items-center justify-center"
+          className="hidden md:flex absolute top-[110px] left-1/2 -translate-x-1/2 z-40 items-center justify-center"
           style={{ opacity: diagramOpacity, y: diagramY }}
         >
-          <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
-            {/* OTA Route (Red) */}
-            <g>
-              <path 
-                d="M 300 20 C 250 80, 150 100, 100 150" 
-                stroke="#ef4444" strokeWidth="2" fill="none" strokeDasharray="6 6" 
-                className="opacity-20"
-              />
-              <motion.path 
-                d="M 300 20 C 250 80, 150 100, 100 150" 
-                stroke="#ef4444" strokeWidth="3" fill="none"
-                initial={{ strokeDasharray: "0 1000", strokeDashoffset: 0, opacity: 0.8 }}
-                animate={{ strokeDasharray: "20 1000", strokeDashoffset: -200, opacity: [0.8, 0.2, 0.8] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              />
-            </g>
-
-            {/* Direct Route (Blue) */}
-            <g>
-              <path 
-                d="M 300 20 C 350 80, 450 100, 500 150" 
-                stroke="#3b82f6" strokeWidth="3" fill="none" strokeDasharray="6 6"
-                className="opacity-30"
-              />
-              <motion.path 
-                d="M 300 20 C 350 80, 450 100, 500 150" 
-                stroke="#3b82f6" strokeWidth="5" fill="none"
-                initial={{ strokeDasharray: "0 1000", strokeDashoffset: 0 }}
-                animate={{ strokeDasharray: "40 1000", strokeDashoffset: -200 }}
-                transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-              />
-            </g>
-          </svg>
-
-          {/* Source Node / Search Box */}
-          <div className="bg-white p-3 rounded-xl border border-zinc-200 shadow-xl flex items-center gap-3 absolute top-0 -translate-y-1/2">
-            <div className="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center border border-zinc-100">
-              <Search className="w-4 h-4 text-zinc-600" />
+          {/* Subtle glow behind the search bar */}
+          <div className="absolute inset-0 bg-blue-400/10 blur-2xl rounded-full scale-150" />
+          
+          <div className="relative bg-white/80 backdrop-blur-xl px-6 py-4 rounded-full border border-zinc-200/50 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex items-center gap-4 w-[360px] group hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:border-blue-200/50 transition-all duration-500">
+            <Search className="w-5 h-5 text-zinc-400 group-hover:text-blue-500 transition-colors" />
+            <div className="flex-1">
+              <div className="text-[15px] font-medium text-zinc-500">Antalya otelleri...</div>
             </div>
-            <div className="pr-2">
-              <div className="text-xs font-bold text-zinc-900">Misafir Araması</div>
+            <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center border border-blue-100/50">
+              <div className="w-2.5 h-2.5 bg-blue-600 rounded-full animate-pulse shadow-[0_0_8px_rgba(37,99,235,0.6)]" />
             </div>
           </div>
+        </motion.div>
+
+        {/* Branching Paths (Circuit Style) */}
+        <motion.div 
+          className="hidden md:block absolute top-[166px] left-1/2 -translate-x-1/2 w-[800px] h-[200px] z-30 pointer-events-none"
+          style={{ opacity: diagramOpacity, y: diagramY }}
+        >
+          {/* Central Split Node */}
+          <div className="absolute top-[56px] left-[396px] w-2 h-2 rounded-full bg-zinc-300 ring-4 ring-white shadow-sm z-10" />
+
+          <svg className="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#ef4444" stopOpacity="0.1" />
+                <stop offset="100%" stopColor="#ef4444" stopOpacity="0.5" />
+              </linearGradient>
+              <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.1" />
+                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.8" />
+              </linearGradient>
+            </defs>
+
+            {/* Left Circuit Path */}
+            <path d="M 400 0 V 40 Q 400 60 380 60 H 220 Q 200 60 200 80 V 200" stroke="url(#redGrad)" strokeWidth="2" strokeDasharray="4 4" fill="none" />
+            <motion.path 
+              d="M 400 0 V 40 Q 400 60 380 60 H 220 Q 200 60 200 80 V 200" 
+              stroke="#ef4444" strokeWidth="3" fill="none" strokeLinecap="round"
+              style={{ filter: 'drop-shadow(0 0 6px rgba(239,68,68,0.6))' }}
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: [0, 1, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeOut", repeatDelay: 0.5 }}
+            />
+
+            {/* Right Circuit Path */}
+            <path d="M 400 0 V 40 Q 400 60 420 60 H 580 Q 600 60 600 80 V 200" stroke="url(#blueGrad)" strokeWidth="2" strokeDasharray="4 4" fill="none" />
+            <motion.path 
+              d="M 400 0 V 40 Q 400 60 420 60 H 580 Q 600 60 600 80 V 200" 
+              stroke="#3b82f6" strokeWidth="3" fill="none" strokeLinecap="round"
+              style={{ filter: 'drop-shadow(0 0 8px rgba(59,130,246,0.8))' }}
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: [0, 1, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeOut", repeatDelay: 0.5 }}
+            />
+          </svg>
         </motion.div>
 
         {/* Stage 2: Split Content (Fades out for Merge) */}
@@ -266,18 +279,22 @@ export function ScrollStory() {
             </div>
 
             <div className="space-y-4">
-              <div className="p-6 bg-white border border-zinc-200/80 rounded-2xl flex items-start gap-4 shadow-sm hover:shadow-md transition-shadow">
-                <CreditCard className="w-6 h-6 text-red-500 shrink-0 mt-0.5" />
-                <div>
-                  <h5 className="font-bold text-zinc-900 text-[15px] mb-1">Yüksek Komisyon Oranları</h5>
-                  <p className="text-[14px] text-zinc-500 leading-snug">%15-25 arası kesintilerle azalan karlar.</p>
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-zinc-200/50 hover:bg-white hover:border-red-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(239,68,68,0.1)] hover:-translate-y-1">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center shrink-0 border border-red-100/50 group-hover:scale-110 transition-transform duration-500">
+                  <CreditCard className="w-5 h-5 text-red-600" />
+                </div>
+                <div className="pt-0.5">
+                  <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Yüksek Komisyon Oranları</h5>
+                  <p className="text-[14px] text-zinc-500 leading-relaxed">%15-25 arası kesintilerle azalan karlar.</p>
                 </div>
               </div>
-              <div className="p-6 bg-white border border-zinc-200/80 rounded-2xl flex items-start gap-4 shadow-sm hover:shadow-md transition-shadow">
-                <Lock className="w-6 h-6 text-zinc-500 shrink-0 mt-0.5" />
-                <div>
-                  <h5 className="font-bold text-zinc-900 text-[15px] mb-1">Müşteri Verisi Kaybı</h5>
-                  <p className="text-[14px] text-zinc-500 leading-snug">Yeniden pazarlama için veri yoksunluğu.</p>
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-zinc-200/50 hover:bg-white hover:border-zinc-300 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 flex items-center justify-center shrink-0 border border-zinc-200/50 group-hover:scale-110 transition-transform duration-500">
+                  <Lock className="w-5 h-5 text-zinc-600" />
+                </div>
+                <div className="pt-0.5">
+                  <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Müşteri Verisi Kaybı</h5>
+                  <p className="text-[14px] text-zinc-500 leading-relaxed">Yeniden pazarlama için veri yoksunluğu.</p>
                 </div>
               </div>
             </div>
@@ -293,18 +310,22 @@ export function ScrollStory() {
             </div>
 
             <div className="space-y-4">
-              <div className="p-6 bg-white border border-blue-100 rounded-2xl flex items-start gap-4 shadow-[0_8px_30px_rgb(59,130,246,0.06)] hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] transition-shadow">
-                <TrendingUp className="w-6 h-6 text-blue-600 shrink-0 mt-0.5" />
-                <div>
-                  <h5 className="font-bold text-zinc-900 text-[15px] mb-1">Maksimum Kar Marjı</h5>
-                  <p className="text-[14px] text-zinc-500 leading-snug">%0 OTA komisyonu. Gelirin tamamı size kalır.</p>
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0 border border-blue-200/50 group-hover:scale-110 transition-transform duration-500">
+                  <TrendingUp className="w-5 h-5 text-blue-600" />
+                </div>
+                <div className="pt-0.5">
+                  <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Maksimum Kar Marjı</h5>
+                  <p className="text-[14px] text-zinc-500 leading-relaxed">%0 OTA komisyonu. Gelirin tamamı size kalır.</p>
                 </div>
               </div>
-              <div className="p-6 bg-white border border-blue-100 rounded-2xl flex items-start gap-4 shadow-[0_8px_30px_rgb(59,130,246,0.06)] hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] transition-shadow">
-                <Users className="w-6 h-6 text-blue-600 shrink-0 mt-0.5" />
-                <div>
-                  <h5 className="font-bold text-zinc-900 text-[15px] mb-1">Tam Veri Sahipliği</h5>
-                  <p className="text-[14px] text-zinc-500 leading-snug">Sadakat programları ve remarketing imkanı.</p>
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0 border border-blue-200/50 group-hover:scale-110 transition-transform duration-500">
+                  <Users className="w-5 h-5 text-blue-600" />
+                </div>
+                <div className="pt-0.5">
+                  <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Tam Veri Sahipliği</h5>
+                  <p className="text-[14px] text-zinc-500 leading-relaxed">Sadakat programları ve remarketing imkanı.</p>
                 </div>
               </div>
             </div>
