@@ -24,6 +24,10 @@ export function ScrollStory() {
   const heroOpacity = useTransform(smoothProgress, [0, 0.15], [1, 0]);
   const heroScale = useTransform(smoothProgress, [0, 0.15], [1, 0.95]);
   const heroY = useTransform(smoothProgress, [0, 0.15], [0, -100]);
+  const heroTitleY = useTransform(smoothProgress, [0, 0.12], [0, -36]);
+  const heroTitleBlur = useTransform(smoothProgress, [0, 0.12], ["blur(0px)", "blur(4px)"]);
+  const heroBodyY = useTransform(smoothProgress, [0, 0.12], [0, -18]);
+  const heroBodyBlur = useTransform(smoothProgress, [0, 0.12], ["blur(0px)", "blur(3px)"]);
   const heroPointerEvents = useTransform(smoothProgress, (v) => v > 0.05 ? "none" : "auto") as any;
 
   // Clean Background Overlay (fades out very smoothly between 0.05 and 0.20, revealing the split)
@@ -35,6 +39,10 @@ export function ScrollStory() {
 
   const splitContentOpacity = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [0, 1, 1, 0]);
   const splitContentY = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [80, 0, 0, -80]);
+  const splitLeftX = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [-72, 0, 0, -28]);
+  const splitRightX = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [72, 0, 0, 28]);
+  const splitLeftBlur = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], ["blur(5px)", "blur(0px)", "blur(0px)", "blur(4px)"]);
+  const splitRightBlur = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], ["blur(5px)", "blur(0px)", "blur(0px)", "blur(4px)"]);
   const splitPointerEvents = useTransform(smoothProgress, (v) => (v > 0.15 && v < 0.5) ? "auto" : "none") as any;
 
   // Stage 3: Merge Transition (0.5 - 0.65)
@@ -47,6 +55,10 @@ export function ScrollStory() {
   const mergeContentOpacity = useTransform(smoothProgress, [0.55, 0.7], [0, 1]);
   const mergeContentScale = useTransform(smoothProgress, [0.55, 0.7], [0.95, 1]);
   const mergeContentY = useTransform(smoothProgress, [0.55, 0.7], [60, 0]);
+  const mergeHeadingY = useTransform(smoothProgress, [0.55, 0.7], [72, 0]);
+  const mergeHeadingBlur = useTransform(smoothProgress, [0.55, 0.7], ["blur(6px)", "blur(0px)"]);
+  const mergeBodyY = useTransform(smoothProgress, [0.58, 0.72], [34, 0]);
+  const mergeBodyBlur = useTransform(smoothProgress, [0.58, 0.72], ["blur(4px)", "blur(0px)"]);
   const mergePointerEvents = useTransform(smoothProgress, (v) => (v > 0.6) ? "auto" : "none") as any;
 
   // Floating Elements (Staggered popups in the fully blue area: 0.65 - 0.85)
@@ -134,46 +146,74 @@ export function ScrollStory() {
           className="absolute inset-0 z-40 flex flex-col items-center justify-center text-center px-6 md:px-8"
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY, pointerEvents: heroPointerEvents }}
         >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[2.75rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.02] font-bold text-zinc-950 tracking-[-0.035em] mb-7 max-w-5xl"
+          <motion.div
+            className="mb-7 max-w-5xl"
+            style={{ y: heroTitleY, filter: heroTitleBlur }}
           >
-            Daha fazla rezervasyon.
-            <br />
-            <span className="relative inline-block">
-              <span className="text-zinc-400">Daha az komisyon.</span>
-              <svg
-                className="absolute left-0 -bottom-2 w-full"
-                height="10"
-                viewBox="0 0 400 10"
-                fill="none"
-                preserveAspectRatio="none"
-              >
-                <motion.path
-                  d="M2 7 C 100 2, 300 2, 398 6"
-                  stroke="#3b82f6"
-                  strokeWidth="3"
-                  strokeLinecap="round"
+            <motion.div
+              initial={{ clipPath: 'inset(0 100% 0 0)' }}
+              animate={{ clipPath: 'inset(0 0% 0 0)' }}
+              transition={{ duration: 1.05, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto whitespace-nowrap"
+            >
+              <h1 className="text-[2.75rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.02] font-bold text-zinc-950 tracking-[-0.035em]">
+                Daha fazla rezervasyon.
+              </h1>
+            </motion.div>
+            <motion.div
+              initial={{ clipPath: 'inset(0 100% 0 0)' }}
+              animate={{ clipPath: 'inset(0 0% 0 0)' }}
+              transition={{ duration: 1, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="relative mx-auto whitespace-nowrap"
+            >
+              <span className="relative inline-block text-[2.75rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.02] font-bold tracking-[-0.035em] text-zinc-400">
+                Daha az komisyon.
+                <svg
+                  className="absolute left-0 -bottom-2 w-full"
+                  height="10"
+                  viewBox="0 0 400 10"
                   fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.6, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                  preserveAspectRatio="none"
+                >
+                  <motion.path
+                    d="M2 7 C 100 2, 300 2, 398 6"
+                    stroke="#3b82f6"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    fill="none"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: [0, 0, 1, 1] }}
+                  transition={{
+                    duration: 2.4,
+                    delay: 1.0,
+                    ease: [0.22, 1, 0.36, 1],
+                    times: [0, 0.02, 0.03, 1],
+                  }}
                 />
-              </svg>
-            </span>
-          </motion.h1>
+                </svg>
+              </span>
+            </motion.div>
+          </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          <motion.div
             className="text-base md:text-xl text-zinc-600 leading-relaxed max-w-2xl mb-10 font-medium"
+            style={{ y: heroBodyY, filter: heroBodyBlur }}
           >
-            Oteller için tasarlanmış entegre dijital pazarlama ağı. OTA bağımlılığını
-            azaltın, doğrudan rezervasyonları büyütün, misafir verisinin sahipliğini geri alın.
-          </motion.p>
+            <motion.div
+              initial={{ clipPath: 'inset(0 100% 0 0)', y: 16 }}
+              animate={{ clipPath: 'inset(0 0% 0 0)', y: 0 }}
+              transition={{ duration: 0.85, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Oteller için tasarlanmış entegre dijital pazarlama ağı. OTA bağımlılığını
+            </motion.div>
+            <motion.div
+              initial={{ clipPath: 'inset(0 100% 0 0)', y: 16 }}
+              animate={{ clipPath: 'inset(0 0% 0 0)', y: 0 }}
+              transition={{ duration: 0.85, delay: 1.82, ease: [0.22, 1, 0.36, 1] }}
+            >
+              azaltın, doğrudan rezervasyonları büyütün, misafir verisinin sahipliğini geri alın.
+            </motion.div>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -274,7 +314,10 @@ export function ScrollStory() {
           style={{ opacity: splitContentOpacity, y: splitContentY, pointerEvents: splitPointerEvents }}
         >
           {/* Left Side: OTA */}
-          <div className="w-full md:w-1/2 md:pr-12 pt-8 md:pt-32 flex flex-col">
+          <motion.div
+            className="w-full md:w-1/2 md:pr-12 pt-8 md:pt-32 flex flex-col"
+            style={{ x: splitLeftX, filter: splitLeftBlur }}
+          >
             <div className="mb-6 md:mb-10 text-center md:text-left">
               <div className="mb-4 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-600">
                 <span className="h-px w-8 bg-red-300" />
@@ -312,10 +355,13 @@ export function ScrollStory() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Side: Direct */}
-          <div className="w-full md:w-1/2 md:pl-12 pt-12 md:pt-32 flex flex-col mt-auto md:mt-0">
+          <motion.div
+            className="w-full md:w-1/2 md:pl-12 pt-12 md:pt-32 flex flex-col mt-auto md:mt-0"
+            style={{ x: splitRightX, filter: splitRightBlur }}
+          >
             <div className="mb-6 md:mb-10 text-center md:text-right">
               <div className="mb-4 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
                 <span>Direct Booking</span>
@@ -353,7 +399,7 @@ export function ScrollStory() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Stage 3: Fully Merged / Success Content (Fades in, expands) */}
@@ -366,12 +412,18 @@ export function ScrollStory() {
             <div className="flex justify-center mb-8">
               <img src={logoImg} alt="Hotel Digital Network Logo" className="h-14 w-auto object-contain" />
             </div>
-            <h2 className="text-5xl md:text-7xl font-bold text-blue-950 tracking-tight mb-6 leading-tight">
+            <motion.h2
+              className="text-5xl md:text-7xl font-bold text-blue-950 tracking-tight mb-6 leading-tight"
+              style={{ y: mergeHeadingY, filter: mergeHeadingBlur }}
+            >
               Kontrol Artık <br/> Sizde.
-            </h2>
-            <p className="text-xl text-blue-800/80 max-w-xl mx-auto">
+            </motion.h2>
+            <motion.p
+              className="text-xl text-blue-800/80 max-w-xl mx-auto"
+              style={{ y: mergeBodyY, filter: mergeBodyBlur }}
+            >
               Kendi markanız, kendi misafirleriniz, kendi kurallarınız. %100 doğrudan gelir ve misafir sadakati.
-            </p>
+            </motion.p>
           </div>
 
           {/* Floating Micro-interactions / Stats */}

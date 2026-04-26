@@ -57,31 +57,48 @@ export function CTASection() {
           </div>
 
           <div className="relative mx-auto max-w-4xl text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-            >
-              <img
+            <div>
+              <motion.img
                 src={logoImg}
                 alt="Hotel Digital Network Logo"
                 className="mx-auto mb-6 h-12 w-auto object-contain"
+                initial={{ clipPath: 'inset(0 100% 0 0)' }}
+                whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+                viewport={{ once: true, margin: '-10%' }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               />
-              <h2 className="mb-6 text-5xl font-bold leading-[1] tracking-[-0.035em] text-zinc-950 md:text-7xl">
-                Hazır mısınız?
-              </h2>
-              <p className="mx-auto mb-12 max-w-2xl text-lg leading-relaxed text-zinc-600 md:text-xl">
+              <div className="mb-6 flex justify-center">
+                <motion.div
+                  initial={{ width: 0 }}
+                  whileInView={{ width: 'fit-content' }}
+                  viewport={{ once: true, margin: '-10%' }}
+                  transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden whitespace-nowrap"
+                >
+                  <div className="flex items-end">
+                    <h2 className="text-5xl font-bold leading-[1] tracking-[-0.035em] text-zinc-950 md:text-7xl">
+                      Hazır mısınız?
+                    </h2>
+                  </div>
+                </motion.div>
+              </div>
+              <motion.p
+                initial={{ clipPath: 'inset(0 100% 0 0)' }}
+                whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+                viewport={{ once: true, margin: '-10%' }}
+                transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="mx-auto mb-12 max-w-2xl text-lg leading-relaxed text-zinc-600 md:text-xl"
+              >
                 Hotel Digital Network ile online gelirlerinizi büyütün, komisyon giderlerini azaltın
                 ve doğrudan rezervasyonu markanızın ana kanalı haline getirin.
-              </p>
-            </motion.div>
+              </motion.p>
+            </div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ y: 18 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+              transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center justify-center gap-4 sm:flex-row"
             >
               <button className="group relative flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white shadow-[0_20px_40px_-20px_rgba(37,99,235,0.55)] transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 sm:w-auto">

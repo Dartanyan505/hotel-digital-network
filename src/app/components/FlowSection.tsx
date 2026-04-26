@@ -1,7 +1,17 @@
-import { motion } from 'motion/react';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { Search, MapPin, MousePointer2, CreditCard, Hotel, AlertCircle, CheckCircle2, UserCheck } from 'lucide-react';
 
 export function FlowSection() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 42%', 'end 78%'],
+  });
+
+  const activeLineScaleY = useTransform(scrollYProgress, [0, 1], [0.02, 1]);
+  const activeLineOpacity = useTransform(scrollYProgress, [0, 0.08, 1], [0.2, 1, 1]);
+
   return (
     <section className="py-32 bg-white border-b border-zinc-200 font-sans overflow-hidden relative">
       
@@ -29,16 +39,16 @@ export function FlowSection() {
           <h3 className="text-4xl md:text-5xl font-bold text-zinc-950 tracking-[-0.02em] leading-[1.05]">Kayıp noktalarını <br/>kazanca dönüştürün.</h3>
         </motion.div>
 
-        <div className="relative max-w-5xl mx-auto">
+        <div ref={timelineRef} className="relative max-w-5xl mx-auto">
           
           {/* Timeline Center Line */}
-          <motion.div 
-            initial={{ height: 0 }}
-            whileInView={{ height: "100%" }}
-            viewport={{ once: true, margin: "-10%" }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
-            className="absolute left-1/2 top-0 w-px -translate-x-1/2 hidden md:block origin-top bg-gradient-to-b from-zinc-200 via-blue-200 to-blue-500"
-          />
+          <div className="absolute bottom-8 left-1/2 top-8 hidden w-px -translate-x-1/2 md:block">
+            <div className="absolute inset-0 bg-gradient-to-b from-zinc-200 via-zinc-200 to-zinc-300" />
+            <motion.div
+              className="absolute inset-0 origin-top bg-gradient-to-b from-blue-200 via-blue-400 to-blue-600 shadow-[0_0_12px_rgba(59,130,246,0.28)]"
+              style={{ scaleY: activeLineScaleY, opacity: activeLineOpacity }}
+            />
+          </div>
 
           <div className="space-y-24">
             
