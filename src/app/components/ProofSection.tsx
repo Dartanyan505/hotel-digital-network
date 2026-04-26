@@ -77,7 +77,6 @@ export function ProofSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
-              
               <h3 className="text-4xl md:text-5xl font-bold text-zinc-950 tracking-[-0.02em] leading-[1.05] mb-6">
                 Sadece trafik değil, <br />
                 karlı büyüme.
@@ -125,7 +124,12 @@ export function ProofSection() {
             className="lg:col-span-7 bg-white p-8 border border-zinc-200 rounded-2xl shadow-xl shadow-zinc-200/50 transition-all duration-300 hover:shadow-2xl hover:shadow-zinc-200/60"
           >
             <div className="flex items-center justify-between mb-8">
-              <h4 className="text-lg font-bold text-zinc-900">Rezervasyon Dağılımı</h4>
+              <div>
+                <h4 className="text-lg font-bold text-zinc-900">Rezervasyon Dağılımı</h4>
+                <div className="mt-1 text-sm text-zinc-500">
+                  Hotel Digital Network sonrası kanal dengesi
+                </div>
+              </div>
               <div className="flex gap-4">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500" />

@@ -327,7 +327,6 @@ export function SolutionsSection() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="max-w-2xl"
           >
-            
             <h3 className="text-4xl md:text-5xl font-bold text-zinc-950 tracking-[-0.02em] leading-[1.05]">İhtiyacınız olan her şey<br/>tek bir sistemde.</h3>
           </motion.div>
           <motion.button 

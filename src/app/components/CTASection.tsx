@@ -1,6 +1,40 @@
+import { useEffect, useRef } from 'react';
 import { Calendar, Phone } from 'lucide-react';
-import { motion } from 'motion/react';
+import { animate, motion, useInView, useMotionValue, useSpring } from 'motion/react';
 import logoImg from '../../imports/logo10.png';
+
+function CountUpStat({
+  end,
+  suffix = '',
+  prefix = '',
+  duration = 1.8,
+}: {
+  end: number;
+  suffix?: string;
+  prefix?: string;
+  duration?: number;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-10%' });
+  const motionValue = useMotionValue(0);
+  const springValue = useSpring(motionValue, { duration: duration * 1000 });
+
+  useEffect(() => {
+    if (isInView) {
+      animate(motionValue, end, { duration });
+    }
+  }, [duration, end, isInView, motionValue]);
+
+  useEffect(() => {
+    return springValue.on('change', (latest) => {
+      if (ref.current) {
+        ref.current.textContent = `${prefix}${Math.round(latest)}${suffix}`;
+      }
+    });
+  }, [prefix, springValue, suffix]);
+
+  return <span ref={ref}>{`${prefix}0${suffix}`}</span>;
+}
 
 export function CTASection() {
   return (
@@ -29,12 +63,17 @@ export function CTASection() {
               viewport={{ once: true, margin: '-10%' }}
               transition={{ duration: 0.8, ease: 'easeOut' }}
             >
+              <img
+                src={logoImg}
+                alt="Hotel Digital Network Logo"
+                className="mx-auto mb-6 h-12 w-auto object-contain"
+              />
               <h2 className="mb-6 text-5xl font-bold leading-[1] tracking-[-0.035em] text-zinc-950 md:text-7xl">
                 Hazır mısınız?
               </h2>
               <p className="mx-auto mb-12 max-w-2xl text-lg leading-relaxed text-zinc-600 md:text-xl">
-                Otelinizin online gelirlerini maksimize edin, komisyon giderlerini sıfırlayın.
-                Bugün bir demo randevusu alın.
+                Hotel Digital Network ile online gelirlerinizi büyütün, komisyon giderlerini azaltın
+                ve doğrudan rezervasyonu markanızın ana kanalı haline getirin.
               </p>
             </motion.div>
 
@@ -55,17 +94,44 @@ export function CTASection() {
                 Bizi Arayın
               </button>
             </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-10%' }}
+              transition={{ duration: 0.7, delay: 0.3, ease: 'easeOut' }}
+              className="mt-12 grid gap-4 border-t border-blue-100 pt-8 text-left md:grid-cols-3"
+            >
+              <div className="rounded-2xl bg-white/75 px-5 py-4 shadow-sm">
+                <div className="text-2xl font-bold text-emerald-600">
+                  +<CountUpStat end={124} suffix="%" />
+                </div>
+                <div className="mt-1 text-sm text-zinc-500">Doğrudan gelir büyümesi</div>
+              </div>
+              <div className="rounded-2xl bg-white/75 px-5 py-4 shadow-sm">
+                <div className="text-2xl font-bold text-red-600">
+                  <CountUpStat end={65} prefix="-" suffix="%" />
+                </div>
+                <div className="mt-1 text-sm text-zinc-500">OTA bağımlılığında düşüş</div>
+              </div>
+              <div className="rounded-2xl bg-white/75 px-5 py-4 shadow-sm">
+                <div className="text-2xl font-bold text-emerald-600">
+                  +<CountUpStat end={5000} />
+                </div>
+                <div className="mt-1 text-sm text-zinc-500">Toplanan misafir datası</div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>
 
       <footer className="border-t border-zinc-200 bg-zinc-50">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-10 px-6 py-10 text-left md:flex-row md:items-center lg:px-16">
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col items-start gap-5">
             <img
               src={logoImg}
               alt="Hotel Digital Network Logo"
-              className="h-8 w-auto origin-left object-contain"
+              className="h-8 w-auto self-start object-contain"
             />
             <p className="max-w-xs text-sm leading-relaxed text-zinc-500">
               Oteller için yeni nesil dijital büyüme ve direkt rezervasyon teknolojileri ajansı.

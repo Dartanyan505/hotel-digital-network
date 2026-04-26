@@ -26,7 +26,6 @@ export function FlowSection() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center max-w-3xl mx-auto mb-24"
         >
-          
           <h3 className="text-4xl md:text-5xl font-bold text-zinc-950 tracking-[-0.02em] leading-[1.05]">Kayıp noktalarını <br/>kazanca dönüştürün.</h3>
         </motion.div>
 
@@ -157,7 +156,7 @@ export function FlowSection() {
                   <div className="absolute -left-2 -top-2">
                      <CheckCircle2 className="w-5 h-5 text-blue-600 bg-white rounded-full" />
                    </div>
-                  <div className="text-xs font-bold text-blue-700 uppercase mb-1">Strateji</div>
+                  <div className="text-xs font-bold text-blue-700 uppercase mb-1">Stratejimiz</div>
                   <div className="text-sm text-blue-950 font-medium">Sosyal medya ve display ağlarda özel tekliflerle misafiri sitenize geri getiriyoruz.</div>
                 </div>
               </motion.div>

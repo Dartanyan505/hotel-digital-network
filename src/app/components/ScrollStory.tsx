@@ -102,11 +102,15 @@ export function ScrollStory() {
           <div className="flex items-center gap-3">
             <img src={logoImg} alt="Hotel Digital Network Logo" className="h-10 w-auto object-contain" />
           </div>
-          <nav className="flex items-center gap-8 hidden md:flex">
+          <nav className="hidden items-center gap-8 md:flex">
             <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">Ana Sayfa</button>
             <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">Hakkımızda</button>
+            <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">Çözümlerimiz</button>
             <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">Blog</button>
             <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">İletişim</button>
+            <button className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-zinc-800">
+              Demo Talep Et
+            </button>
           </nav>
         </header>
 
@@ -272,8 +276,9 @@ export function ScrollStory() {
           {/* Left Side: OTA */}
           <div className="w-full md:w-1/2 md:pr-12 pt-8 md:pt-32 flex flex-col">
             <div className="mb-6 md:mb-10 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-red-100/50 border border-red-200 text-red-700 rounded text-xs font-bold uppercase tracking-wider mb-4">
-                OTA Yolu
+              <div className="mb-4 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-600">
+                <span className="h-px w-8 bg-red-300" />
+                <span>OTA Yolu</span>
               </div>
               <h4 className="text-3xl font-bold text-zinc-900">Kayıp ve Bağımlılık</h4>
             </div>
@@ -289,8 +294,8 @@ export function ScrollStory() {
                 </div>
               </div>
               <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-zinc-200/50 hover:bg-white hover:border-zinc-300 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 flex items-center justify-center shrink-0 border border-zinc-200/50 group-hover:scale-110 transition-transform duration-500">
-                  <Lock className="w-5 h-5 text-zinc-600" />
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center shrink-0 border border-red-100/50 group-hover:scale-110 transition-transform duration-500">
+                  <Lock className="w-5 h-5 text-red-600" />
                 </div>
                 <div className="pt-0.5">
                   <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Müşteri Verisi Kaybı</h5>
@@ -312,8 +317,9 @@ export function ScrollStory() {
           {/* Right Side: Direct */}
           <div className="w-full md:w-1/2 md:pl-12 pt-12 md:pt-32 flex flex-col mt-auto md:mt-0">
             <div className="mb-6 md:mb-10 text-center md:text-right">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 border border-blue-200 text-blue-800 rounded text-xs font-bold uppercase tracking-wider mb-4">
-                Direct Booking
+              <div className="mb-4 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
+                <span>Direct Booking</span>
+                <span className="h-px w-8 bg-blue-300" />
               </div>
               <h4 className="text-3xl font-bold text-zinc-900">Sürdürülebilir Büyüme</h4>
             </div>
