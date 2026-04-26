@@ -1,0 +1,398 @@
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'motion/react';
+import {
+  Search, Lock, CreditCard, Users, TrendingUp,
+  BarChart3, PieChart, ShieldCheck, Sparkles, ChevronDown, Star
+} from 'lucide-react';
+import logoImg from '../../imports/logo10.png';
+
+export function ScrollStory() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Create a long scroll container (350vh) to give the animations room to breathe
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 60, damping: 20, restDelta: 0.001 });
+
+  // --- Animation Timelines ---
+
+  // Create a longer scroll container (400vh) so animations have room and the transition is seamless
+  // Stage 1: Hero (Fades out and moves up smoothly between 0 and 0.15)
+  const heroOpacity = useTransform(smoothProgress, [0, 0.15], [1, 0]);
+  const heroScale = useTransform(smoothProgress, [0, 0.15], [1, 0.95]);
+  const heroY = useTransform(smoothProgress, [0, 0.15], [0, -100]);
+  const heroPointerEvents = useTransform(smoothProgress, (v) => v > 0.05 ? "none" : "auto") as any;
+
+  // Clean Background Overlay (fades out very smoothly between 0.05 and 0.20, revealing the split)
+  const heroBgOpacity = useTransform(smoothProgress, [0.05, 0.20], [1, 0]);
+
+  // Stage 2: Flow Diagram and Split Texts (Fade in 0.15 - 0.25, Fade out 0.45 - 0.55)
+  const diagramOpacity = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [0, 1, 1, 0]);
+  const diagramY = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [60, 0, 0, -60]);
+
+  const splitContentOpacity = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [0, 1, 1, 0]);
+  const splitContentY = useTransform(smoothProgress, [0.15, 0.25, 0.45, 0.55], [80, 0, 0, -80]);
+  const splitPointerEvents = useTransform(smoothProgress, (v) => (v > 0.15 && v < 0.5) ? "auto" : "none") as any;
+
+  // Stage 3: Merge Transition (0.5 - 0.65)
+  // Background expands leftwards. Right side (blue) takes over 100% width. Left side (gray) disappears.
+  const rightWidth = useTransform(smoothProgress, [0.5, 0.65], ["50%", "100%"]);
+  const leftOpacity = useTransform(smoothProgress, [0.5, 0.6], [1, 0]);
+  const leftX = useTransform(smoothProgress, [0.5, 0.65], ["0%", "-50%"]);
+
+  // Merged "Success" Screen Content (Fades in 0.55 - 0.7)
+  const mergeContentOpacity = useTransform(smoothProgress, [0.55, 0.7], [0, 1]);
+  const mergeContentScale = useTransform(smoothProgress, [0.55, 0.7], [0.95, 1]);
+  const mergeContentY = useTransform(smoothProgress, [0.55, 0.7], [60, 0]);
+  const mergePointerEvents = useTransform(smoothProgress, (v) => (v > 0.6) ? "auto" : "none") as any;
+
+  // Floating Elements (Staggered popups in the fully blue area: 0.65 - 0.85)
+  const stat1Op = useTransform(smoothProgress, [0.65, 0.72], [0, 1]);
+  const stat1Y = useTransform(smoothProgress, [0.65, 0.72], [30, 0]);
+  
+  const stat2Op = useTransform(smoothProgress, [0.69, 0.76], [0, 1]);
+  const stat2Y = useTransform(smoothProgress, [0.69, 0.76], [30, 0]);
+
+  const stat3Op = useTransform(smoothProgress, [0.73, 0.80], [0, 1]);
+  const stat3Y = useTransform(smoothProgress, [0.73, 0.80], [30, 0]);
+
+  const stat4Op = useTransform(smoothProgress, [0.77, 0.84], [0, 1]);
+  const stat4Y = useTransform(smoothProgress, [0.77, 0.84], [30, 0]);
+
+  // Stage 4: Outro (0.85 - 1.0)
+  // Seamless fade to white background to connect to ProofSection naturally
+  const rightBgColor = useTransform(smoothProgress, [0.85, 1], ["#eff6ff", "#fafafa"]);
+  const rightGridOpacity = useTransform(smoothProgress, [0.85, 1], [0.05, 0]);
+  const finalContainerY = useTransform(smoothProgress, [0.9, 1], [0, -50]);
+
+  return (
+    <div ref={containerRef} className="h-[400vh] relative bg-white font-sans">
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+        
+        {/* Background Layers */}
+        <motion.div style={{ y: finalContainerY }} className="absolute inset-0 flex pointer-events-none z-0">
+          <motion.div 
+            style={{ opacity: leftOpacity, x: leftX }}
+            className="w-1/2 h-full bg-zinc-100 border-r border-zinc-200/60 relative overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-30" />
+          </motion.div>
+          <motion.div 
+            style={{ width: rightWidth, backgroundColor: rightBgColor }}
+            className="absolute right-0 top-0 h-full relative overflow-hidden flex items-center justify-center"
+          >
+            <motion.div 
+              style={{ opacity: rightGridOpacity }} 
+              className="absolute inset-0 bg-[linear-gradient(to_right,#3b82f6_1px,transparent_1px),linear-gradient(to_bottom,#3b82f6_1px,transparent_1px)] bg-[size:4rem_4rem]" 
+            />
+            
+            {/* Expanding radial glow behind the merge stage */}
+            <motion.div 
+              className="absolute w-[800px] h-[800px] bg-blue-400/10 rounded-full blur-[100px]"
+              style={{ opacity: mergeContentOpacity }}
+            />
+          </motion.div>
+        </motion.div>
+
+        {/* Brand Header */}
+        <header className="absolute top-0 left-0 w-full p-8 flex items-center justify-between z-50">
+          <div className="flex items-center gap-3">
+            <img src={logoImg} alt="Hotel Digital Network Logo" className="h-10 w-auto object-contain" />
+          </div>
+          <nav className="flex items-center gap-8 hidden md:flex">
+            <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">Ana Sayfa</button>
+            <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">Hakkımızda</button>
+            <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">Blog</button>
+            <button className="text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-colors">İletişim</button>
+          </nav>
+        </header>
+
+        {/* Hero Clean Background — covers split layers until hero fades nicely */}
+        <motion.div
+          className="absolute inset-0 z-30 bg-white pointer-events-none overflow-hidden"
+          style={{ opacity: heroBgOpacity }}
+        >
+          {/* Subtle dual-tone grid */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-[size:5rem_5rem] opacity-[0.5]" />
+          {/* Radial fade so grid feathers off edges */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,white_75%)]" />
+          {/* Soft blue accent glow bottom-right hinting at the blue journey */}
+          <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-blue-300/20 rounded-full blur-[120px]" />
+          {/* Soft red hint top-left (the OTA pain) */}
+          <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-red-300/10 rounded-full blur-[120px]" />
+        </motion.div>
+
+        {/* Stage 1: Hero Overlay */}
+        <motion.div
+          className="absolute inset-0 z-40 flex flex-col items-center justify-center text-center px-6 md:px-8"
+          style={{ opacity: heroOpacity, scale: heroScale, y: heroY, pointerEvents: heroPointerEvents }}
+        >
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[2.75rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.02] font-bold text-zinc-950 tracking-[-0.035em] mb-7 max-w-5xl"
+          >
+            Daha fazla rezervasyon.
+            <br />
+            <span className="relative inline-block">
+              <span className="text-zinc-400">Daha az komisyon.</span>
+              <svg
+                className="absolute left-0 -bottom-2 w-full"
+                height="10"
+                viewBox="0 0 400 10"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <motion.path
+                  d="M2 7 C 100 2, 300 2, 398 6"
+                  stroke="#3b82f6"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  fill="none"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1.6, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </svg>
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base md:text-xl text-zinc-600 leading-relaxed max-w-2xl mb-10 font-medium"
+          >
+            Oteller için tasarlanmış entegre dijital pazarlama ağı. OTA bağımlılığını
+            azaltın, doğrudan rezervasyonları büyütün, misafir verisinin sahipliğini geri alın.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col sm:flex-row items-center gap-3 mb-14"
+          >
+            <button
+              className="px-7 py-3.5 bg-zinc-950 text-white rounded-lg font-semibold flex items-center gap-2 transition-all duration-500 shadow-xl shadow-zinc-900/20 hover:bg-zinc-800 hover:shadow-zinc-900/40 hover:shadow-2xl cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4 text-blue-400" />
+              Demo Talep Et
+            </button>
+          </motion.div>
+
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 0.8 }}
+            onClick={() => window.scrollBy({ top: window.innerHeight * 0.9, behavior: 'smooth' })}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-400 hover:text-zinc-600 transition-colors cursor-pointer"
+          >
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
+              Sistemi İnceleyin
+            </span>
+            <motion.div
+              animate={{ y: [0, 6, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <ChevronDown className="w-4 h-4" />
+            </motion.div>
+          </motion.button>
+        </motion.div>
+
+        {/* Stage 2 & 3: Flow Diagram Overlay (Center) - Fades out entirely for Merge */}
+        <motion.div 
+          className="hidden md:flex absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-32 z-40 items-center justify-center"
+          style={{ opacity: diagramOpacity, y: diagramY }}
+        >
+          <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
+            {/* OTA Route (Red) */}
+            <g>
+              <path 
+                d="M 300 20 C 250 80, 150 100, 100 150" 
+                stroke="#ef4444" strokeWidth="2" fill="none" strokeDasharray="6 6" 
+                className="opacity-20"
+              />
+              <motion.path 
+                d="M 300 20 C 250 80, 150 100, 100 150" 
+                stroke="#ef4444" strokeWidth="3" fill="none"
+                initial={{ strokeDasharray: "0 1000", strokeDashoffset: 0, opacity: 0.8 }}
+                animate={{ strokeDasharray: "20 1000", strokeDashoffset: -200, opacity: [0.8, 0.2, 0.8] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              />
+            </g>
+
+            {/* Direct Route (Blue) */}
+            <g>
+              <path 
+                d="M 300 20 C 350 80, 450 100, 500 150" 
+                stroke="#3b82f6" strokeWidth="3" fill="none" strokeDasharray="6 6"
+                className="opacity-30"
+              />
+              <motion.path 
+                d="M 300 20 C 350 80, 450 100, 500 150" 
+                stroke="#3b82f6" strokeWidth="5" fill="none"
+                initial={{ strokeDasharray: "0 1000", strokeDashoffset: 0 }}
+                animate={{ strokeDasharray: "40 1000", strokeDashoffset: -200 }}
+                transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
+              />
+            </g>
+          </svg>
+
+          {/* Source Node / Search Box */}
+          <div className="bg-white p-3 rounded-xl border border-zinc-200 shadow-xl flex items-center gap-3 absolute top-0 -translate-y-1/2">
+            <div className="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center border border-zinc-100">
+              <Search className="w-4 h-4 text-zinc-600" />
+            </div>
+            <div className="pr-2">
+              <div className="text-xs font-bold text-zinc-900">Misafir Araması</div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Stage 2: Split Content (Fades out for Merge) */}
+        <motion.div 
+          className="absolute inset-0 z-30 flex flex-col md:flex-row pt-32 pb-16 px-8 max-w-[1440px] mx-auto"
+          style={{ opacity: splitContentOpacity, y: splitContentY, pointerEvents: splitPointerEvents }}
+        >
+          {/* Left Side: OTA */}
+          <div className="w-full md:w-1/2 md:pr-12 pt-8 md:pt-32 flex flex-col">
+            <div className="mb-6 md:mb-10 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-red-100/50 border border-red-200 text-red-700 rounded text-xs font-bold uppercase tracking-wider mb-4">
+                OTA Yolu
+              </div>
+              <h4 className="text-3xl font-bold text-zinc-900">Kayıp ve Bağımlılık</h4>
+            </div>
+
+            <div className="space-y-4">
+              <div className="p-5 bg-white/80 backdrop-blur border border-zinc-200 rounded-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4">
+                <CreditCard className="w-6 h-6 text-red-500 shrink-0" />
+                <div>
+                  <h5 className="font-bold text-zinc-900">Yüksek Komisyon Oranları</h5>
+                  <p className="text-sm text-zinc-600">%15-25 arası kesintilerle azalan karlar.</p>
+                </div>
+              </div>
+              <div className="p-5 bg-white/80 backdrop-blur border border-zinc-200 rounded-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4">
+                <Lock className="w-6 h-6 text-zinc-500 shrink-0" />
+                <div>
+                  <h5 className="font-bold text-zinc-900">Müşteri Verisi Kaybı</h5>
+                  <p className="text-sm text-zinc-600">Yeniden pazarlama için veri yoksunluğu.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side: Direct */}
+          <div className="w-full md:w-1/2 md:pl-12 pt-12 md:pt-32 flex flex-col mt-auto md:mt-0">
+            <div className="mb-6 md:mb-10 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 border border-blue-200 text-blue-800 rounded text-xs font-bold uppercase tracking-wider mb-4">
+                Direct Booking
+              </div>
+              <h4 className="text-3xl font-bold text-zinc-900">Sürdürülebilir Büyüme</h4>
+            </div>
+
+            <div className="space-y-4">
+              <div className="p-5 bg-zinc-950 rounded-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 shadow-xl">
+                <TrendingUp className="w-6 h-6 text-blue-400 shrink-0" />
+                <div>
+                  <h5 className="font-bold text-white">Maksimum Kar Marjı</h5>
+                  <p className="text-sm text-zinc-400">%0 OTA komisyonu. Gelirin tamamı size kalır.</p>
+                </div>
+              </div>
+              <div className="p-5 bg-white border-2 border-blue-500 rounded-xl flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 shadow-lg shadow-blue-500/10">
+                <Users className="w-6 h-6 text-blue-600 shrink-0" />
+                <div>
+                  <h5 className="font-bold text-zinc-900">Tam Veri Sahipliği</h5>
+                  <p className="text-sm text-zinc-600">Sadakat programları ve remarketing imkanı.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Stage 3: Fully Merged / Success Content (Fades in, expands) */}
+        <motion.div 
+          className="absolute inset-0 z-40 flex flex-col items-center justify-center px-8"
+          style={{ opacity: mergeContentOpacity, scale: mergeContentScale, y: mergeContentY, pointerEvents: mergePointerEvents }}
+        >
+          <div className="text-center z-10 max-w-3xl mx-auto pt-24">
+            
+            <div className="flex justify-center mb-8">
+              <img src={logoImg} alt="Hotel Digital Network Logo" className="h-14 w-auto object-contain" />
+            </div>
+            <h2 className="text-5xl md:text-7xl font-bold text-blue-950 tracking-tight mb-6 leading-tight">
+              Kontrol Artık <br/> Sizde.
+            </h2>
+            <p className="text-xl text-blue-800/80 max-w-xl mx-auto">
+              Kendi markanız, kendi misafirleriniz, kendi kurallarınız. %100 doğrudan gelir ve misafir sadakati.
+            </p>
+          </div>
+
+          {/* Floating Micro-interactions / Stats */}
+          <div className="absolute inset-0 max-w-[1200px] mx-auto pointer-events-none">
+            {/* Stat 1: Top Left */}
+            <motion.div 
+              className="absolute top-[25%] left-[5%] md:left-[10%] bg-white p-4 rounded-2xl shadow-xl shadow-blue-900/5 border border-blue-100 flex items-center gap-4 bg-white/90 backdrop-blur"
+              style={{ opacity: stat1Op, y: stat1Y }}
+            >
+              <div className="p-3 bg-blue-500 rounded-xl text-white shadow-inner">
+                <TrendingUp className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-zinc-900">+124%</div>
+                <div className="text-xs font-bold text-blue-600 uppercase">Doğrudan Ciro</div>
+              </div>
+            </motion.div>
+
+            {/* Stat 2: Top Right */}
+            <motion.div 
+              className="absolute top-[30%] right-[5%] md:right-[10%] bg-zinc-950 p-4 rounded-2xl shadow-xl shadow-zinc-900/20 border border-zinc-800 flex items-center gap-4"
+              style={{ opacity: stat2Op, y: stat2Y }}
+            >
+              <div className="p-3 bg-zinc-800 rounded-xl text-white">
+                <Users className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-white">+5K</div>
+                <div className="text-xs font-bold text-zinc-400 uppercase">Yeni Üye</div>
+              </div>
+            </motion.div>
+
+            {/* Stat 3: Bottom Left */}
+            <motion.div
+              className="absolute bottom-[25%] left-[5%] md:left-[8%] bg-white p-4 rounded-2xl shadow-xl shadow-blue-900/5 border border-blue-100 flex items-center gap-4 bg-white/90 backdrop-blur"
+              style={{ opacity: stat3Op, y: stat3Y }}
+            >
+              <div className="p-3 bg-blue-50 rounded-xl text-blue-600 border border-blue-100">
+                <BarChart3 className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xl font-bold text-zinc-900">12x ROI</div>
+                <div className="text-xs font-bold text-zinc-500 uppercase">Reklam Getirisi</div>
+              </div>
+            </motion.div>
+
+            {/* Stat 4: Bottom Right */}
+            <motion.div 
+              className="absolute bottom-[20%] right-[5%] md:right-[15%] bg-white p-4 rounded-2xl shadow-xl shadow-blue-900/5 border border-blue-100 flex items-center gap-4 bg-white/90 backdrop-blur"
+              style={{ opacity: stat4Op, y: stat4Y }}
+            >
+              <div className="p-3 bg-red-50 rounded-xl text-red-500 border border-red-100">
+                <PieChart className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xl font-bold text-zinc-900">%0</div>
+                <div className="text-xs font-bold text-zinc-500 uppercase">OTA Komisyonu</div>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+
+      </div>
+    </div>
+  );
+}
