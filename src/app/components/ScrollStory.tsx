@@ -297,12 +297,21 @@ export function ScrollStory() {
                   <p className="text-[14px] text-zinc-500 leading-relaxed">Yeniden pazarlama için veri yoksunluğu.</p>
                 </div>
               </div>
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-zinc-200/50 hover:bg-white hover:border-red-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(239,68,68,0.1)] hover:-translate-y-1">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center shrink-0 border border-red-100/50 group-hover:scale-110 transition-transform duration-500">
+                  <ShieldCheck className="w-5 h-5 text-red-600" />
+                </div>
+                <div className="pt-0.5">
+                  <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Marka Kontrol Kaybı</h5>
+                  <p className="text-[14px] text-zinc-500 leading-relaxed">Misafir yolculuğu OTA kuralları ve görünürlüğüyle şekillenir.</p>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Right Side: Direct */}
           <div className="w-full md:w-1/2 md:pl-12 pt-12 md:pt-32 flex flex-col mt-auto md:mt-0">
-            <div className="mb-6 md:mb-10 text-center md:text-left">
+            <div className="mb-6 md:mb-10 text-center md:text-right">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 border border-blue-200 text-blue-800 rounded text-xs font-bold uppercase tracking-wider mb-4">
                 Direct Booking
               </div>
@@ -310,22 +319,31 @@ export function ScrollStory() {
             </div>
 
             <div className="space-y-4">
-              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1">
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0 border border-blue-200/50 group-hover:scale-110 transition-transform duration-500">
                   <TrendingUp className="w-5 h-5 text-blue-600" />
                 </div>
-                <div className="pt-0.5">
+                <div className="pt-0.5 text-left md:text-right">
                   <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Maksimum Kar Marjı</h5>
                   <p className="text-[14px] text-zinc-500 leading-relaxed">%0 OTA komisyonu. Gelirin tamamı size kalır.</p>
                 </div>
               </div>
-              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1">
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0 border border-blue-200/50 group-hover:scale-110 transition-transform duration-500">
                   <Users className="w-5 h-5 text-blue-600" />
                 </div>
-                <div className="pt-0.5">
+                <div className="pt-0.5 text-left md:text-right">
                   <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Tam Veri Sahipliği</h5>
                   <p className="text-[14px] text-zinc-500 leading-relaxed">Sadakat programları ve remarketing imkanı.</p>
+                </div>
+              </div>
+              <div className="group flex items-start gap-5 p-5 rounded-3xl bg-white/40 backdrop-blur-xl border border-blue-100/50 hover:bg-white hover:border-blue-200 transition-all duration-500 shadow-sm hover:shadow-[0_8px_30px_rgba(59,130,246,0.15)] hover:-translate-y-1 md:flex-row-reverse">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0 border border-blue-200/50 group-hover:scale-110 transition-transform duration-500">
+                  <Sparkles className="w-5 h-5 text-blue-600" />
+                </div>
+                <div className="pt-0.5 text-left md:text-right">
+                  <h5 className="font-bold text-zinc-900 text-[16px] mb-1">Daha Güçlü Misafir Deneyimi</h5>
+                  <p className="text-[14px] text-zinc-500 leading-relaxed">Teklifler, sadakat ve iletişim akışı doğrudan sizin markanızdan ilerler.</p>
                 </div>
               </div>
             </div>
@@ -396,7 +414,7 @@ export function ScrollStory() {
 
             {/* Stat 4: Bottom Right */}
             <motion.div 
-              className="absolute bottom-[20%] right-[5%] md:right-[15%] bg-white p-4 rounded-2xl shadow-xl shadow-blue-900/5 border border-blue-100 flex items-center gap-4 bg-white/90 backdrop-blur"
+              className="absolute bottom-[16%] right-[5%] md:right-[15%] bg-white p-4 rounded-2xl shadow-xl shadow-blue-900/5 border border-blue-100 flex items-center gap-4 bg-white/90 backdrop-blur"
               style={{ opacity: stat4Op, y: stat4Y }}
             >
               <div className="p-3 bg-red-50 rounded-xl text-red-500 border border-red-100">

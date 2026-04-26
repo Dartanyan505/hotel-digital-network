@@ -337,7 +337,7 @@ export function SolutionsSection() {
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             className="mt-8 md:mt-0 flex items-center gap-2 text-zinc-950 font-bold hover:text-blue-600 transition-colors"
           >
-            Tüm özellikleri gör <ArrowUpRight className="w-5 h-5" />
+            Tüm çözümleri gör <ArrowUpRight className="w-5 h-5" />
           </motion.button>
         </div>
 
